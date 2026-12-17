@@ -1,0 +1,5 @@
+{
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAna6ER9I22LXGrGbEDk+xmnPEA2Mm15hCMRA7WWuXkH7W1ty6gd5gDPrCOeyC/86aXqgvDqzKXb0PFlhScsBGpseniTkIJlnPRTB+5voFEwcBAgr0d1wsBQuP8OT/3D/z4y40lA/aKv1ddKQf0WiJEUT50A3PtGXGUv28K+JeJ7hqtaEnTgk6rqFuWhxBqp0EBFNNJS4xHUFa9eNX7QgD5QGB9VUhn4ZXs5IHa/yOBBtvVAEVCA0jTIn60gBoXZTLRYdqciHOvBIxz0K432iZcKi4fmQLZRA9+DgQz1/TTAXGqXtfcU6AMGsXadTrVtDp3HIWI0xh9JYeW5WrnmHHPQIDAQAB",
+  "id": "lkckglokohfngiccjoidakgigclgiecg",
+  "note": "Local development key. The private key was not kept (unpacked loading only needs the public key). Replace with the Chrome Web Store public key after the first store upload."
+}
