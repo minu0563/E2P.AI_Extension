@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LIMITS, MODELS, type ProfileId } from "../config";
 import { NotConnected, ackPolicy, disconnect, fetchMe, generate, type Me } from "../lib/api";
-import { ConnectCancelled, connect } from "../lib/auth";
+import { ConnectCancelled, TOKEN_KEY, connect } from "../lib/auth";
 import { ImageReadError, resizeForUpload } from "../lib/client-image";
 import type { GenResult, Stage } from "../lib/stream";
 import { fmt, t } from "./i18n";
@@ -28,6 +28,12 @@ export function App() {
 
   useEffect(() => {
     void refreshMe();
+    // 패널을 닫았다 연 사이에 연결이 끝났거나, 다른 곳에서 토큰이 바뀐 경우
+    const onChanged = (changes: Record<string, chrome.storage.StorageChange>, area: string) => {
+      if (area === "local" && TOKEN_KEY in changes) void refreshMe();
+    };
+    chrome.storage.onChanged.addListener(onChanged);
+    return () => chrome.storage.onChanged.removeListener(onChanged);
   }, [refreshMe]);
 
   if (phase === "loading") return <Shell me={null} />;
