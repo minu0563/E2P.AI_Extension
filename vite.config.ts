@@ -19,10 +19,12 @@ function manifest(appUrl: string, mode: string): Plugin {
     generateBundle() {
       const m = {
         manifest_version: 3,
-        name: mode === "development" ? "E2P.AI (dev)" : "E2P.AI – Video Prompt Generator",
+        // 이름·설명은 public/_locales (en 기본, ko) — 스토어가 언어별 등록정보를 받는다
+        name: mode === "development" ? "E2P.AI (dev)" : "__MSG_appName__",
         short_name: "E2P.AI",
         version: pkg.version,
-        description: "Turn an image and a short request into a ready-to-use prompt for MiniMax H3 and Wan 2.2.",
+        description: "__MSG_appDesc__",
+        default_locale: "en",
         ...(mode === "store" ? {} : { key: manifestKey.key }),
         minimum_chrome_version: "116",
         icons: { 16: "icons/icon-16.png", 32: "icons/icon-32.png", 48: "icons/icon-48.png", 128: "icons/icon-128.png" },

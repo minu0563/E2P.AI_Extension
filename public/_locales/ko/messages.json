@@ -1,0 +1,4 @@
+{
+  "appName": { "message": "E2P.AI – 영상 프롬프트 생성기" },
+  "appDesc": { "message": "이미지와 짧은 요청으로 MiniMax H3·Wan 2.2용 영상 프롬프트를 바로 만들어 줍니다." }
+}
