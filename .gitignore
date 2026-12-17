@@ -4,3 +4,4 @@ dist/
 *.crx
 *.zip
 .env.local
+store-dist/

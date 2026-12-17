@@ -5,7 +5,8 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv, type Plugin } from "vite";
 
 const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { version: string };
-// 익스텐션 ID 고정용 공개 키 (manifest.key). 스토어 첫 업로드 뒤에는 스토어가 준 공개 키로 바꾼다
+// 익스텐션 ID 고정용 공개 키 (manifest.key) — 압축 해제로 불러올 때(개발·운영 테스트)만 넣는다.
+// 스토어 제출본(--mode store)에는 넣지 않는다: 스토어가 자기 키·ID를 정한다
 const manifestKey = JSON.parse(readFileSync("manifest-key.json", "utf8")) as { key: string };
 
 /** dist/manifest.json 만들기. 서버 주소(VITE_APP_URL)에 따라 권한·content script 대상이 바뀐다 */
@@ -18,11 +19,11 @@ function manifest(appUrl: string, mode: string): Plugin {
     generateBundle() {
       const m = {
         manifest_version: 3,
-        name: mode === "production" ? "E2P.AI – Video Prompt Generator" : "E2P.AI (dev)",
+        name: mode === "development" ? "E2P.AI (dev)" : "E2P.AI – Video Prompt Generator",
         short_name: "E2P.AI",
         version: pkg.version,
         description: "Turn an image and a short request into a ready-to-use prompt for MiniMax H3 and Wan 2.2.",
-        key: manifestKey.key,
+        ...(mode === "store" ? {} : { key: manifestKey.key }),
         minimum_chrome_version: "116",
         icons: { 16: "icons/icon-16.png", 32: "icons/icon-32.png", 48: "icons/icon-48.png", 128: "icons/icon-128.png" },
         action: { default_title: "E2P.AI", default_icon: { 16: "icons/icon-16.png", 32: "icons/icon-32.png" } },
@@ -45,7 +46,7 @@ export default defineConfig(({ mode }) => {
     build: {
       outDir: "dist",
       emptyOutDir: true,
-      sourcemap: mode !== "production",
+      sourcemap: mode === "development",
       rollupOptions: {
         input: {
           sidepanel: resolve(import.meta.dirname, "sidepanel.html"),
